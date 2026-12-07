@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person 💗</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ffe0ec,#f7d9ff,#ffe9f0);
+  color: #873c65;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 450px;
+  margin: 65px auto;
+  padding: 30px 22px;
+  background: rgba(255,255,255,.75);
+  border-radius: 28px;
+  box-shadow: 0 15px 45px #d68cb955;
+  position: relative;
+  z-index: 2;
+}
+
+h1 { font-size: 27px; }
+h2 { font-size: 21px; }
+
+p { line-height: 1.7; }
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+button {
+  border: none;
+  padding: 13px 20px;
+  margin: 7px;
+  border-radius: 30px;
+  background: #f28ab5;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+  background: #df6097;
+}
+
+#hasil {
+  margin-top: 20px;
+  min-height: 65px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.hidden { display: none; }
+
+.letter {
+  background: #fff0f6;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 18px;
+  animation: muncul .5s;
+}
+
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.falling {
+  position: fixed;
+  top: -30px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+footer {
+  font-size: 12px;
+  margin-top: 25px;
+  opacity: .7;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="heart">💗</div>
+
+  <h1>Hai, Sayanggg!</h1>
+  <p>
+    Katanya kamu lagi bosan yaa?
+    Jadi aku bikinin sesuatu khusus buat kamu.
+    Jangan bosan sama aku juga ya 🥺
+  </p>
+
+  <button onclick="surprise()">Klik kalau bosan 💌</button>
+
+  <button onclick="kataManis()">Butuh kata manis? 🍓</button>
+
+  <button onclick="game()">Main game yuk! 🎮</button>
+
+  <button onclick="surat()">Buka surat rahasia 💗</button>
+
+  <div id="hasil"></div>
+
+  <div id="surat" class="letter hidden">
+    <h2>Untuk manusia favoritku 💕</h2>
+    <p>
+      Hai cintakuuu ❤️<br><br>
+      Aku mungkin nggak selalu bisa bikin kamu
+      bahagia setiap saat, tapi aku mau terus
+      berusaha jadi salah satu alasan kamu tersenyum.
+      <br><br>
+      Kalau dunia lagi bikin kamu capek,
+      jangan lupa ada aku yang selalu mau
+      dengerin cerita kamu.
+      <br><br>
+      Jangan pernah merasa sendirian yaa.
+      Kamu berharga, kamu istimewa,
+      dan kamu selalu punya tempat di hati aku.
+      <br><br>
+      I LOVE YOUUU! 💗
+    </p>
+    <h2>MWAHHH 😚💋</h2>
+  </div>
+
+  <footer>
+    Made with love, especially for you 💞
+  </footer>
+</div>
+
+<script>
+const kata = [
+  "Kamu tahu nggak? Senyuman kamu itu favorit aku. 🥹",
+  "Kalau cantik itu dosa, kamu udah nggak terhitung dosanya 😭❤️",
+  "Aku nggak butuh Google Maps, karena tujuan aku cuma kamu.",
+  "Kamu itu rumah, tempat aku pengen pulang. 🏡",
+  "Jangan lupa makan yaa, kesayangan aku harus sehat!",
+  "Satu kamu aja udah cukup bikin dunia aku rame. 💗",
+  "Aku sayang kamu lebih banyak dari bintang di langit ✨"
+];
+
+let skor = 0;
+
+function kataManis() {
+  const random = kata[Math.floor(Math.random()*kata.length)];
+  document.getElementById("hasil").innerHTML = random;
+  hearts();
+}
+
+function surprise() {
+  document.getElementById("hasil").innerHTML =
+    "SURPRISEEEE!! 🎉 Kamu dapat 1000 pelukan virtual dan 9999 ciuman dari aku! 😚💗";
+  hearts();
+}
+
+function game() {
+  skor++;
+  let pesan = skor >= 5
+    ? "KAMU MENANG!! Hadiahnya: aku sayang kamu selamanya! 🏆💖"
+    : "Seberapa sayang aku sama kamu? " + (skor*20) + "% ❤️";
+
+  document.getElementById("hasil").innerHTML =
+    pesan + "<br><button onclick='game()'>Klik lagi dong 💕</button>";
+}
+
+function surat() {
+  document.getElementById("surat").classList.toggle("hidden");
+  hearts();
+}
+
+function hearts() {
+  for(let i=0; i<12; i++) {
+    let h = document.createElement("div");
+    h.className = "falling";
+    h.innerHTML = ["💗","💕","🌸","💖","✨"][Math.floor(Math.random()*5)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.animationDuration = (2+Math.random()*3)+"s";
+    h.style.fontSize = (15+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  }
+}
+
+setInterval(()=>{
+  let h = document.createElement("div");
+  h.className = "falling";
+  h.innerHTML = "💗";
+  h.style.left = Math.random()*100+"vw";
+  h.style.animationDuration = "5s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},700);
+</script>
+
+</body>
+</html>
